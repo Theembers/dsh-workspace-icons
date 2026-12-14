@@ -89,7 +89,7 @@ node --test scripts/host.test.mjs  # 宿主侧单元测试
 
 ## 实现说明与兼容性
 
-- 要求 DSH `>=0.2.2-rc.1 <0.3.0-0`（基于 `__ModuleLoader__` 客户端插件、`sidebar.workspaces` 槽位与侧栏 DOM 结构）。
+- 要求 DSH `>=0.3.0-rc.2 <0.4.0-0`（基于 `__ModuleLoader__` 客户端插件、`settings.section` 槽位与 0.3.0 的侧栏 DOM 结构；会话标题按 `MarqueeText` 的嵌套 span 结构识别）。
 - 工作区图标通过 DOM 装饰实现（DSH 工作区行没有 icon 槽位）；重命名弹窗通过 React fiber 读取 `workspaceId`。若上游 DOM 结构变化，需要更新 `client-src/overlay-workspaces.js` / `rename-icon.js` 中的选择器。
 - 装饰标记用自定义 attribute（`data-dwi-folder-host`）而不是 class：宿主每次重渲染都会重写 folder 槽的 `className`，class 会被冲掉，图标会闪一下原生文件夹。
 - 层级样式同样通过 DOM 装饰实现（`client-src/hierarchy.js`）：宿主把工作区行与它的会话行放在同一个 `groupSection` 里、缩进完全相同，插件给会话行额外加一级缩进，并在每条会话行上画一段竖线（每段向下多画 2px 去盖住宿主行间那 2px 的 margin，相邻段首尾相接、不重叠；本组最后一行不再外扩，避免线尾拖进下一组间距）。

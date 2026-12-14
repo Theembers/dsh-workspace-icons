@@ -78,12 +78,12 @@ function (ctx, shared, React, ReactDOM) {
 
 ref 形态：`{type:"builtin",name}` / `{type:"iconify",prefix,name}` / `{type:"custom",id}`。
 
-## 已确认的 DSH DOM / slot 事实（0.2.2-rc.1）
+## 已确认的 DSH DOM / slot 事实（0.3.0-rc.2）
 
 - 工作区行：`div[role="treeitem"][data-row-key="workspace:<workspaceId>"]`；内部结构：`span[class*="slot"][class*="folder"]`（原生 folder svg）→ `span[class*="chevron"]` → `span[class*="projectText"] > span[class*="title"]` → `span[class*="rowActions"]`。
 - 原生工作区没有 icon slot。用 MutationObserver + DOM 装饰：给 folder span 加 **attribute** `data-dwi-folder-host="1"`（CSS 隐藏其直接 svg），追加 `span.dwi-workspace-icon`（内含 `shared.glyphElement(ref, 16)`）。标记必须用 attribute 而不是 class —— 宿主 React 每次重渲染都会重写 folder 槽的 className，class 会被冲掉、原生文件夹图标就会闪一下。同一行图标未变化时不要重建（用 `data-icon-key` 比较，避免 observer 自触发循环）。
 - 会话行 leading slot：`ctx.slots.inject("sidebar.session.row.leading", () => ctx.slots.register({ name:"sidebar.session.row.leading", id:"dsh-workspace-icons-session", order:50, locale: shared.NS }, SessionIcon))`；owner props 只有 `{sessionId}`；archived/blank 或展示运行状态点时不渲染。
-- 会话标题 DOM：从组件根节点 `closest('[role="treeitem"]')`，再找 `[class*="title"]` 的 textContent。IM 标题形如 `微信 · 标题`。
+- 会话标题 DOM（0.3.0）：行仍是 `div.sessionRow[role="treeitem"][data-row-key^="session:"]`，但标题是 `MarqueeText`：`span[class*="text"][class*="title"] > span[class*="travel"]`（文本在 `travel` 里，单子节点）。会话图标挂在标题根 span 上，`::after` 用 `[data-marquee]` + `--dsh-marquee-range/duration` 跟随宿主滚动。IM 标题形如 `微信 · 标题`。
 - 重命名弹窗：`div[role="dialog"][aria-label="重命名工作区"]`（英文 `Rename workspace`）。body 内 `input[data-modal-autofocus]`；footer 是 dialog 内最后一个按钮组（取消 + 重命名）。**没有 slot**。
   - 取 workspaceId：input 元素上找 `__reactFiber$*` key，沿 `.return` 向上找 `memoizedProps.request?.action === "rename"`，取 `request.workspaceId`；再找 `memoizedProps.workspaceId`。
   - 兜底：弹窗打开瞬间记录 input.value，用 `shared.currentData().workspaces` 中 `title === 初始值` 唯一匹配。

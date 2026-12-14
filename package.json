@@ -1,6 +1,6 @@
 {
   "name": "dsh-workspace-icons",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Workspace and session icons for the DeepSeek Harness sidebar: pick an icon in the rename dialog, give local sessions a default icon, and link Iconify collections.",
   "type": "module",
   "main": "lib/index.js",
@@ -43,7 +43,7 @@
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+    "dsh": ">=0.3.0-rc.2 <0.4.0-0"
   },
   "keywords": [
     "dsh-plugin",
